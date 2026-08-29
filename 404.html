@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mike Boxer</title>
+<script>
+  // The a cappella site now lives on its own domain. Send /acappella/... there,
+  // keeping whatever page was asked for; send anything else to the front page.
+  (function () {
+    var p = location.pathname.replace(/^\/+/, "");
+    var q = location.search + location.hash;
+    if (/^acappella(\/|$)/i.test(p)) {
+      location.replace("https://acappella.mikeboxer.com/" + p.replace(/^acappella\/?/i, "") + q);
+    } else {
+      location.replace("https://www.mikeboxer.com/");
+    }
+  })();
+</script>
+<meta http-equiv="refresh" content="2; url=https://www.mikeboxer.com/">
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#FAFAF9;color:#14161A;
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;text-align:center;padding:24px}
+  a{color:#6D28D9}
+  @media (prefers-color-scheme:dark){body{background:#0C0E11;color:#ECEDEF}a{color:#C08CFF}}
+</style>
+</head>
+<body>
+<p>Taking you to <a href="https://www.mikeboxer.com/">mikeboxer.com</a>&hellip;<br>
+The a cappella site is at <a href="https://acappella.mikeboxer.com/">acappella.mikeboxer.com</a>.</p>
+</body>
+</html>
